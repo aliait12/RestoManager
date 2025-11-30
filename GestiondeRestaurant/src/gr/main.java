@@ -56,7 +56,6 @@ public class main {
             e.printStackTrace();
         }
 
-        // ---- ICI c1 existe encore et peut être utilisée ----
         if (c1 != null) {
             String cheminPDF = "facture_commande_" + System.currentTimeMillis() + ".pdf";
             Facture.genererPDF(c1, cheminPDF);

@@ -15,6 +15,10 @@ public class TableRestau {
 	public int getId() {
 		return id;
 	}
+	@Override
+	public String toString() {
+		return "Table " + id + " (" + capacite + " places)";
+	}
 	public void setId(int id) {
 		this.id = id;
 	}

@@ -62,4 +62,29 @@ public class PlatDAO {
         }
         return plats;
     }
+
+    public void update(Plat p) throws SQLException {
+        String sql = "UPDATE plat SET nom=?, prix=?, type=? WHERE id=?";
+
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+
+            ps.setString(1, p.getNom());
+            ps.setDouble(2, p.getPrix());
+            ps.setString(3, p.getType());
+            ps.setInt(4, p.getId());
+            ps.executeUpdate();
+        }
+    }
+
+    public void delete(int id) throws SQLException {
+        String sql = "DELETE FROM plat WHERE id=?";
+
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        }
+    }
 }
